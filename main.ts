@@ -9,9 +9,13 @@ const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(outDir, { recursive: true });
 const target = join(outDir, "entry.txt");
 
+// The gate is 1-160 characters: a changelog line is flat, factual and short.
+const MIN_CHARS = 1;
+const MAX_CHARS = 160;
+
 // Gate: 1 to 160 characters, not only white space.
-if (CHANGELOG_A.length < 1 || CHANGELOG_A.length > 160) {
-  throw new Error(`changelog line length ${CHANGELOG_A.length} outside 1-160`);
+if (CHANGELOG_A.length < MIN_CHARS || CHANGELOG_A.length > MAX_CHARS) {
+  throw new Error(`changelog line length ${CHANGELOG_A.length} outside ${MIN_CHARS}-${MAX_CHARS}`);
 }
 if (CHANGELOG_A.trim().length === 0) {
   throw new Error("changelog line is blank");
